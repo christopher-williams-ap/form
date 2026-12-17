@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Insurance Quote - Christopher's Cars LLC (Test Page)</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- TrustedForm -->
+<script type="text/javascript" async src="https://api.trustedform.com/trustedform.js"></script>
+<!-- End TrustedForm -->
+
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #d5dbe3;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-dark: #174a96;
+    --error: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 18px 24px;
+  }
+  header .brand { font-weight: 700; font-size: 1.15rem; }
+  header .tag { font-size: .8rem; opacity: .7; }
+  main { max-width: 560px; margin: 32px auto; padding: 0 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+
+  .progress { display: flex; gap: 6px; margin-bottom: 8px; }
+  .progress span {
+    flex: 1; height: 6px; border-radius: 3px; background: var(--line);
+    transition: background .2s;
+  }
+  .progress span.done { background: var(--accent); }
+  .step-label { font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+
+  .step { display: none; }
+  .step.active { display: block; }
+  .step h2 { font-size: 1.15rem; margin: 0 0 16px; }
+
+  .field { margin-bottom: 16px; }
+  label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .row { display: flex; gap: 12px; }
+  .row .field { flex: 1; }
+  .error { color: var(--error); font-size: .85rem; margin-top: 4px; display: none; }
+  .field.invalid input, .field.invalid select { border-color: var(--error); }
+  .field.invalid .error { display: block; }
+
+  .consent {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #f7f9fc; border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px; margin: 8px 0 16px;
+  }
+  .consent input { margin-top: 4px; flex: none; width: 18px; height: 18px; }
+  .consent-text { font-size: .85rem; color: var(--ink); font-weight: 400; margin: 0; }
+  .consent.invalid { border-color: var(--error); }
+
+  .actions { display: flex; gap: 12px; margin-top: 8px; }
+  button {
+    font-size: 1rem; font-weight: 600; padding: 12px 20px;
+    border-radius: 6px; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+
+  .thanks { text-align: center; padding: 12px 0; }
+  .thanks h2 { margin-top: 0; }
+  .note { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Christopher's Cars LLC</div>
+  <div class="tag">Test page &mdash; responses are not stored</div>
+</header>
+
+<main>
+  <div class="card">
+    <h1>Get a car insurance quote</h1>
+    <p class="sub">Three quick steps. It takes about a minute.</p>
+
+    <div class="progress" aria-hidden="true">
+      <span class="done"></span><span></span><span></span>
+    </div>
+    <div class="step-label" id="stepLabel">Step 1 of 3</div>
+
+    <form id="quoteForm" data-tf-element-role="offer" novalidate>
+
+      <!-- Step 1: ZIP -->
+      <section class="step active" data-step="1">
+        <h2>Where do you live?</h2>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input type="text" id="zip" name="zip_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 78701" required pattern="\d{5}">
+          <div class="error">Enter a valid 5-digit ZIP code.</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-primary" data-next>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Vehicle -->
+      <section class="step" data-step="2">
+        <h2>Tell us about your car</h2>
+        <div class="field">
+          <label for="year">Year</label>
+          <select id="year" name="vehicle_year" required>
+            <option value="">Select year</option>
+          </select>
+          <div class="error">Select your car's year.</div>
+        </div>
+        <div class="field">
+          <label for="make">Make</label>
+          <select id="make" name="vehicle_make" required>
+            <option value="">Select make</option>
+            <option>Acura</option><option>Audi</option><option>BMW</option><option>Buick</option>
+            <option>Cadillac</option><option>Chevrolet</option><option>Chrysler</option><option>Dodge</option>
+            <option>Ford</option><option>GMC</option><option>Honda</option><option>Hyundai</option>
+            <option>Infiniti</option><option>Jeep</option><option>Kia</option><option>Lexus</option>
+            <option>Lincoln</option><option>Mazda</option><option>Mercedes-Benz</option><option>Mitsubishi</option>
+            <option>Nissan</option><option>Ram</option><option>Subaru</option><option>Tesla</option>
+            <option>Toyota</option><option>Volkswagen</option><option>Volvo</option><option>Other</option>
+          </select>
+          <div class="error">Select your car's make.</div>
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input type="text" id="model" name="vehicle_model" placeholder="e.g. Camry" required>
+          <div class="error">Enter your car's model.</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-secondary" data-back>Back</button>
+          <button type="button" class="btn-primary" data-next>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Contact + TCPA consent -->
+      <section class="step" data-step="3">
+        <h2>Where should we send your quote?</h2>
+        <div class="row">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="first_name" autocomplete="given-name" required>
+            <div class="error">Enter your first name.</div>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" name="last_name" autocomplete="family-name" required>
+            <div class="error">Enter your last name.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <div class="error">Enter a valid email address.</div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone_1" autocomplete="tel" placeholder="(555) 555-5555" required>
+          <div class="error">Enter a valid 10-digit US phone number.</div>
+        </div>
+
+        <label class="consent" id="consentBox">
+          <input type="checkbox" id="consent" name="tcpa_consent" value="yes" data-tf-element-role="consent-opt-in" required>
+          <span class="consent-text" data-tf-element-role="consent-language">
+            By checking this box and clicking "Get My Quote," I agree to be contacted by
+            <strong data-tf-element-role="consent-advertiser-name">Christopher's Cars LLC</strong>
+            about car insurance quotes and related offers at the phone number and email address I provided,
+            including through calls and text messages that may use an automatic telephone dialing system
+            and/or artificial or prerecorded voice, even if my number is on a federal, state, or company
+            Do Not Call list. Consent is not a condition of any purchase. Message frequency varies;
+            message and data rates may apply. I can revoke consent at any time by replying STOP to a
+            text or by telling Christopher's Cars LLC that I no longer wish to be contacted.
+          </span>
+        </label>
+        <div class="error" id="consentError" style="margin:-8px 0 12px">Please check the box to consent before submitting.</div>
+
+        <div class="actions">
+          <button type="button" class="btn-secondary" data-back>Back</button>
+          <button type="submit" class="btn-primary" data-tf-element-role="submit">Get My Quote</button>
+        </div>
+      </section>
+
+      <!-- Confirmation -->
+      <section class="step" data-step="done">
+        <div class="thanks">
+          <h2>Thanks, <span id="thanksName"></span>!</h2>
+          <p>Your quote request for your <span id="thanksCar"></span> has been received.</p>
+          <button type="button" class="btn-secondary" id="restart">Start over</button>
+        </div>
+      </section>
+    </form>
+  </div>
+  <p class="note">This is a test page. Submitted information is not sent or stored anywhere.</p>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('quoteForm');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.step[data-step]'));
+  var bars = document.querySelectorAll('.progress span');
+  var stepLabel = document.getElementById('stepLabel');
+  var current = 0;
+
+  // Populate model years (next year back to 1990)
+  var yearSel = document.getElementById('year');
+  var maxYear = new Date().getFullYear() + 1;
+  for (var y = maxYear; y >= 1990; y--) {
+    var opt = document.createElement('option');
+    opt.value = opt.textContent = y;
+    yearSel.appendChild(opt);
+  }
+
+  var validators = {
+    zip: function (v) { return /^\d{5}$/.test(v); },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
+    phone: function (v) { var d = v.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10; }
+  };
+
+  function show(i) {
+    steps.forEach(function (s, n) { s.classList.toggle('active', n === i); });
+    current = i;
+    var isDone = steps[i].dataset.step === 'done';
+    for (var b = 0; b < bars.length; b++) bars[b].classList.toggle('done', isDone || b <= i);
+    stepLabel.textContent = isDone ? 'Complete' : 'Step ' + (i + 1) + ' of 3';
+    var first = steps[i].querySelector('input, select');
+    if (first && !isDone) first.focus();
+  }
+
+  function validateStep(i) {
+    var ok = true;
+    steps[i].querySelectorAll('.field input, .field select').forEach(function (el) {
+      var v = el.value.trim();
+      var valid = v !== '' && (!validators[el.id] || validators[el.id](v));
+      el.closest('.field').classList.toggle('invalid', !valid);
+      if (!valid && ok) { el.focus(); ok = false; }
+    });
+    var consent = steps[i].querySelector('#consent');
+    if (consent) {
+      var c = consent.checked;
+      document.getElementById('consentBox').classList.toggle('invalid', !c);
+      document.getElementById('consentError').style.display = c ? 'none' : 'block';
+      if (!c) ok = false;
+    }
+    return ok;
+  }
+
+  form.addEventListener('click', function (e) {
+    if (e.target.matches('[data-next]') && validateStep(current)) show(current + 1);
+    if (e.target.matches('[data-back]')) show(current - 1);
+  });
+
+  // Enter key advances instead of submitting early
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && current < 2) {
+      e.preventDefault();
+      if (validateStep(current)) show(current + 1);
+    }
+  });
+
+  form.addEventListener('input', function (e) {
+    var f = e.target.closest('.field');
+    if (f) f.classList.remove('invalid');
+    if (e.target.id === 'consent' && e.target.checked) {
+      document.getElementById('consentBox').classList.remove('invalid');
+      document.getElementById('consentError').style.display = 'none';
+    }
+  });
+
+  // Test page: nothing is sent or stored
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validateStep(current)) return;
+    document.getElementById('thanksName').textContent = document.getElementById('firstName').value.trim();
+    document.getElementById('thanksCar').textContent = [yearSel.value, document.getElementById('make').value, document.getElementById('model').value.trim()].join(' ');
+    show(steps.length - 1);
+  });
+
+  document.getElementById('restart').addEventListener('click', function () {
+    form.reset();
+    show(0);
+  });
+})();
+</script>
+</body>
+</html>
