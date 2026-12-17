@@ -96,6 +96,7 @@
 
   .thanks { text-align: center; padding: 12px 0; }
   .thanks h2 { margin-top: 0; }
+  .cert-status { font-size: .8rem; color: var(--muted); word-break: break-all; margin: 12px 0 0; min-height: 1.2em; }
   .note { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 16px; }
 </style>
 </head>
@@ -217,7 +218,8 @@
         <div class="thanks">
           <h2>Thanks, <span id="thanksName"></span>!</h2>
           <p>Your quote request for your <span id="thanksCar"></span> has been received.</p>
-          <button type="button" class="btn-secondary" id="restart">Start over</button>
+          <button type="button" class="btn-primary" id="copyCert">Copy TrustedForm certificate URL</button>
+          <p class="cert-status" id="certStatus" role="status" aria-live="polite"></p>
         </div>
       </section>
     </form>
@@ -307,9 +309,46 @@
     show(steps.length - 1);
   });
 
-  document.getElementById('restart').addEventListener('click', function () {
-    form.reset();
-    show(0);
+  // TrustedForm adds a hidden xxTrustedFormCertUrl field to the form and
+  // calls trustedFormCertUrlCallback once the certificate URL is generated.
+  var certUrlFromCallback = '';
+  window.trustedFormCertUrlCallback = function (url) { certUrlFromCallback = url; };
+
+  function getCertUrl() {
+    var field = form.querySelector('[name="xxTrustedFormCertUrl"]') ||
+                document.querySelector('[name="xxTrustedFormCertUrl"]');
+    return (field && field.value) || certUrlFromCallback;
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyCert').addEventListener('click', function () {
+    var status = document.getElementById('certStatus');
+    var url = getCertUrl();
+    if (!url) {
+      status.textContent = 'No TrustedForm certificate URL found yet. Make sure the TrustedForm script loaded and try again.';
+      return;
+    }
+    function done(ok) {
+      status.textContent = ok ? 'Copied: ' + url : 'Could not copy automatically. Certificate URL: ' + url;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(fallbackCopy(url)); });
+    } else {
+      done(fallbackCopy(url));
+    }
   });
 })();
 </script>
